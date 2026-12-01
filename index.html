@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  textarea { width: 100%; padding: 10px; font: inherit; }
+  button { padding: 10px 20px; font: inherit; cursor: pointer; margin-top: 8px; }
+  #salida { margin-top: 20px; padding: 16px; background: #f4f4f5; border-radius: 8px; min-height: 60px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Asistente de inventario</h1>
+<p>Soy una IA. Mis recomendaciones son preliminares y las confirma una persona.</p>
+<textarea id="pregunta" rows="3" placeholder="¿Qué necesitas saber de tu inventario?"></textarea>
+<button id="enviar">Preguntar</button>
+<div id="salida"></div>
+<script>
+  const salida = document.getElementById("salida");
+  document.getElementById("enviar").onclick = async () => {
+    const pregunta = document.getElementById("pregunta").value.trim();
+    if (!pregunta) return;
+    salida.textContent = "Pensando...";
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pregunta })
+      });
+      const data = await r.json();
+      salida.textContent = data.respuesta ?? ("Error: " + data.error);
+    } catch (e) {
+      salida.textContent = "Error de conexión: " + e.message;
+    }
+  };
+</script>
+</body>
+</html>
