@@ -1,0 +1,23 @@
+{
+  "negocio": "Tienda La Esquina (ejemplo para StockMind)",
+  "descripcion": "Tienda de barrio en Manizales que vende alimentos y productos de aseo. Hoy es 1 de diciembre de 2026.",
+  "productos": [
+    { "nombre": "Leche entera 1L", "existencias": 24, "vence": "2026-12-08", "ventas_diarias_promedio": 6, "precio": 4200 },
+    { "nombre": "Yogur fresa 200g", "existencias": 30, "vence": "2026-12-05", "ventas_diarias_promedio": 3, "precio": 2800 },
+    { "nombre": "Pan tajado", "existencias": 12, "vence": "2026-12-04", "ventas_diarias_promedio": 5, "precio": 6500 },
+    { "nombre": "Huevos AA x30", "existencias": 8, "vence": "2026-12-20", "ventas_diarias_promedio": 2, "precio": 19500 },
+    { "nombre": "Arroz 1kg", "existencias": 60, "vence": "2027-06-30", "ventas_diarias_promedio": 4, "precio": 4800 },
+    { "nombre": "Aceite 1L", "existencias": 5, "vence": "2027-03-15", "ventas_diarias_promedio": 2, "precio": 11800 },
+    { "nombre": "Queso campesino 500g", "existencias": 10, "vence": "2026-12-10", "ventas_diarias_promedio": 2, "precio": 12500 },
+    { "nombre": "Gaseosa 1.5L", "existencias": 40, "vence": "2027-02-01", "ventas_diarias_promedio": 7, "precio": 5600 },
+    { "nombre": "Jabón de platos", "existencias": 3, "vence": "2028-01-01", "ventas_diarias_promedio": 1, "precio": 3900 },
+    { "nombre": "Galletas de sal", "existencias": 45, "vence": "2027-01-10", "ventas_diarias_promedio": 1, "precio": 2500 }
+  ],
+  "reglas": [
+    "Un producto con menos de 5 días para vencer está en alerta de vencimiento.",
+    "Un producto con existencias para menos de 3 días de venta está en alerta de pocas existencias.",
+    "Un producto con existencias para más de 30 días de venta está acumulado.",
+    "Toda recomendación de compra es preliminar y la confirma el dueño del negocio.",
+    "Para sugerir una promoción, se recomienda descuento en productos acumulados o próximos a vencer."
+  ]
+}
